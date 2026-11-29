@@ -67,7 +67,8 @@ read the notes. The format is published in
 ## Account order
 
 The **Reorder accounts** row appears in the Mercurygram settings once more than
-one account is visible. Long-press an account and drag it to change the order
+one account is visible. Long-press an account and drag it, or tap it and pick
+**Move up** or **Move down** <span class="tag-pre">pre-release</span>, to change the order
 used by the account switcher and the Settings account list. The order is kept
 across restarts. Hidden accounts are not listed and keep their own place.
 *All accounts.*
