@@ -39,6 +39,11 @@ the other side comes online to complete the key exchange, then behaves like the
 mobile one: an **Encryption key** fingerprint you can compare out of band, an
 optional self-destruct timer, and deletion that can cover both sides.
 
+As on the mobile apps, the messages of a secret chat are hidden from screen
+readers and other assistive tools unless you turn on *Let screen readers read
+secret chats* under Privacy below. The chat itself, its key exchange state and
+the encryption key fingerprint are always announced.
+
 This is **work in progress**. The encryption core is covered by tests, but the
 feature is not yet at the polish level of the rest of the app; treat it as
 usable rather than finished, and keep the phone as the reference client.
@@ -101,6 +106,7 @@ Opt-in mitigations that keep queries and drafts off Telegram's servers.
 | Strip tracking parameters <span class="tag-pre">pre-release</span> | Removes click-tracking parameters (`utm_*`, `fbclid`, `gclid`, `igsh` and about seventy more) from links you open, links you copy out of a message, and links you paste into the message field. Site-specific ones go too, where they are only tracking on their own site: `si` on YouTube and Spotify, `s`/`t` on X, the share ids on TikTok and Instagram's `stkn`, `ref`/`pd_rd_*` on Amazon, `ved` on Google Search. Parameters that carry real meaning are kept, such as Instagram's `img_index`. The rest of the address is untouched. A paste that carried tracking is inserted as plain text. | Off |
 | Keep drafts on this device <span class="tag-pre">pre-release</span> | Unsent drafts are never uploaded to Telegram, so they stop appearing on your other devices. Clearing a draft still syncs, so a draft stored before you turned this on can be removed from the server. | Off |
 | Start new chats as secret <span class="tag-pre">pre-release</span> | The contacts box used to start a conversation (main menu, shortcut, the empty chat list button) becomes the secret chat picker, so picking someone starts an end-to-end encrypted chat. Existing chats are unaffected. | Off |
+| Let screen readers read secret chats <span class="tag-pre">pre-release</span> | Secret chat messages are normally kept away from screen readers and other assistive tools. Turn this on to have them read like any other chat, with keyboard navigation between messages. Any assistive tool running on the computer can then read them. | Off |
 | Confirm Telegram links <span class="tag-pre">pre-release</span> | Asks before opening `t.me` and `tg://` links and shows the address first, against links that quietly join a channel or open a bot. Ctrl-click skips the question, as it does for external links. | Off |
 
 ## Translation

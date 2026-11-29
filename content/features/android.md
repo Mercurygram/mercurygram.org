@@ -128,6 +128,7 @@ never shared. Turning on one source turns off the other.
 | Keep drafts on this device | Unsent drafts are never uploaded to Telegram, so they stop appearing on your other devices. Clearing a draft still syncs, so a draft stored before you turned this on can be removed from the server. | Off |
 | Confirm Telegram links | Asks before opening `t.me` and `tg://` links and shows the address first, against links that quietly join a channel or open a bot. | Off |
 | Start new chats as secret | The compose button creates an end-to-end encrypted secret chat instead of a regular one. Secret chats live only on this device. Existing chats and other ways of opening a chat are unaffected. | Off |
+| Let screen readers read secret chats <span class="tag-pre">pre-release</span> | Secret chat messages are normally hidden from accessibility services such as TalkBack. Turn this on to have them read like any other chat. Every enabled accessibility service, not only your screen reader, can then read them. | Off |
 
 ### Translation
 
