@@ -120,7 +120,7 @@ never shared. Turning on one source turns off the other.
 | ↳ Anti-censorship *(all accounts)* | **Direct connection** where Tor is not blocked, **Snowflake** where it is (domain-fronted, no setup), or **Bridges** with obfs4 or WebTunnel lines from @GetBridgesBot or bridges.torproject.org. WebTunnel looks like ordinary HTTPS, so it often gets through where obfs4 is blocked. | Direct connection |
 | ↳ Stop Tor after idle *(all accounts)* | Never, 1 minute, 5 minutes, 15 minutes or 1 hour. | 5 minutes |
 | Disable global search | Search stops looking up public usernames, channels and messages across Telegram, and only covers your own chats and contacts. | Off |
-| Disable AI text editor | Hides the AI button in the message and caption editors, which sends your draft to Telegram's AI service. | Off |
+| Disable AI text editor <span class="tag-pre">pre-release</span> | Hides the AI button in the message and caption editors and the AI styles offered after dictation, which send your draft to Telegram's AI service. | Off |
 | Disable AI summaries | Hides the AI Summary button, which sends the message text to Telegram's AI service. | Off |
 | Open links in browser | Link taps open the page in your browser instead of Instant View, which is rendered by Telegram's servers. The explicit Instant View button still works. | Off |
 | Disable link previews | Stops the app fetching web page previews while composing, in every chat, so Telegram's servers never load the links you type or paste. | Off |
