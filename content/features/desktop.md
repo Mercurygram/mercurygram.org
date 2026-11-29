@@ -43,6 +43,29 @@ This is **work in progress**. The encryption core is covered by tests, but the
 feature is not yet at the polish level of the rest of the app; treat it as
 usable rather than finished, and keep the phone as the reference client.
 
+## Encrypted vault <span class="tag-pre">pre-release</span>
+
+A private notes chat that Telegram cannot read, in the spirit of Signal's
+"Note to Self". Open **Encrypted vault** in the Mercurygram settings: the first
+time it creates a private channel on your account, named *Mercurygram Vault*,
+and asks for a passphrase. Every note you write there is encrypted on the
+device (AES-256-GCM, key derived from the passphrase with scrypt) before it is
+sent, so the channel only ever holds ciphertext. Your other devices see the
+same channel: type the passphrase once on each of them and the notes open
+there too, on Mercurygram for Android as well. The key is then kept on the device, protected by the local passcode when you set one;
+**Lock on this device** forgets it.
+
+What Telegram still sees: that the channel exists, its title, how many notes it
+holds, when each was sent, edited or deleted, and how long each one is. Not what
+they say. Other Telegram apps show the notes as `mgv1:` followed by ciphertext.
+
+The passphrase is the only way back to the notes: **if you lose it, they are
+gone for good**. Text only for now, with formatting; photos, files, stickers,
+voice messages, polls and forwards are refused in the vault, and drafts there
+are kept on this computer only. Search inside the vault does not work, since the server cannot
+read the notes. The format is published in
+[MercurygramVault.md](https://github.com/Mercurygram/Mercurygram/blob/Mercurygram/MercurygramVault.md).
+
 ## General
 
 | Option | What it does | Default |
