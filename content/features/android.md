@@ -217,6 +217,10 @@ Some of the fork is not a toggle. These behaviours are always active.
 - **A fresh perfect-forward-secrecy handshake on every network change**, so
   moving between Wi-Fi and mobile data does not carry the old session key over.
 - **No DNS-over-HTTPS fallback to Google.**
+- **No SIM reports.** Telegram can ask the app to report the phone's SIM
+  state (carrier, home network, number of SIMs) each time it is opened or
+  closed, as groundwork for India's SIM-binding rule. Mercurygram never sends
+  these reports.
 - **No voice or round-video playback from the lock screen**, including Bluetooth
   and headset keys, and the sender's name and avatar are kept out of the
   lock-screen player. Music playback is unaffected.
