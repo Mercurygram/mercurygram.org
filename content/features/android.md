@@ -108,6 +108,8 @@ never shared. Turning on one source turns off the other.
 | Option | What it does | Default |
 |---|---|---|
 | Use rear camera for video messages | Round video messages start on the rear camera. | Off |
+| In-app camera *(all accounts)* | Shows a live camera preview in the attach panel and allows round video messages. Turned off, the camera stays closed until you tap the camera tile, which opens the system camera app, and round video messages are unavailable. | On |
+| Hide camera tile *(all accounts)* | Shown only while the in-app camera is off. Removes the camera tile from the attach panel gallery. Applies the next time a chat is opened. | Off |
 | Disable Live Photos by default | Sends only the still frame of a Google Motion Photo. Tapping the motion icon in the attach panel still enables it for one selection. | Off |
 | Disable proximity sensor *(all accounts)* | Keeps the screen on when the phone is near your face during calls and voice message playback, for phones whose sensor misfires. Raise-to-listen and the switch to the ear speaker stop working. | Off |
 
