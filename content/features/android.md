@@ -111,6 +111,7 @@ never shared. Turning on one source turns off the other.
 | In-app camera *(all accounts)* | Shows a live camera preview in the attach panel and allows round video messages. Turned off, the camera stays closed until you tap the camera tile, which opens the system camera app, and round video messages are unavailable. | On |
 | Hide camera tile *(all accounts)* | Shown only while the in-app camera is off. Removes the camera tile from the attach panel gallery. Applies the next time a chat is opened. | Off |
 | Disable Live Photos by default | Sends only the still frame of a Google Motion Photo. Tapping the motion icon in the attach panel still enables it for one selection. | Off |
+| Open preview images in the viewer <span class="tag-pre">pre-release</span> | Tapping the image, GIF or video of a link preview opens it in the media viewer instead of opening the link. Tapping the title or the text still opens the link. Embedded players such as YouTube, and previews of Telegram channels, users or stories, are unchanged. | Off |
 | Disable proximity sensor *(all accounts)* | Keeps the screen on when the phone is near your face during calls and voice message playback, for phones whose sensor misfires. Raise-to-listen and the switch to the ear speaker stop working. | Off |
 
 ## Privacy

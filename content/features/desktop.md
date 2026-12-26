@@ -90,6 +90,7 @@ read the notes. The format is published in
 | Option | What it does | Default |
 |---|---|---|
 | Show all recent stickers | Lifts the 20-entry cap on the recent stickers row, showing every recent sticker the app has stored. | Off |
+| Open link preview images in the viewer <span class="tag-pre">pre-release</span> | Clicking the image of a link preview opens it in the media viewer instead of opening the link. Clicking the title or the text still opens the link. Embedded players such as YouTube, and previews of Telegram channels, users or stories, are unchanged. | Off |
 
 ## Privacy
 
