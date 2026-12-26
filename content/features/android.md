@@ -310,9 +310,12 @@ propagation, IPv6 and multi-address proxy connectivity, several performance
 fixes for large accounts, and a batch of photo picking and editing fixes (a
 crop that could silently send the uncropped original, a caption lost when send
 was pressed or moved onto the wrong photo when the selection was reordered,
-rotating in the crop editor discarding the crop, and images pasted from Gboard
-skipping the editor), an album whose remaining photos overlapped after part of
-it was deleted, and two live location fixes: sharing without Play
+rotating in the crop editor discarding the crop, images pasted from Gboard
+skipping the editor, and text copied from another app losing its line breaks,
+inline code and collapsed quotes when pasted into a caption), text pasted into
+the message field losing spaces and line breaks, an album whose remaining
+photos overlapped after part of it was deleted, and two live location fixes:
+sharing without Play
 Services never left the stale position a GPS fix was meant to replace and
 did not survive a reboot, and a location shared "until stopped" was shown
 as already expired in the chat banner and on the map.
