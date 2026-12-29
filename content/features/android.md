@@ -119,7 +119,7 @@ never shared. Turning on one source turns off the other.
 | Option | What it does | Default |
 |---|---|---|
 | Reduce network tracking *(all accounts)* | Rotates the session key every hour instead of once a day, so a passive observer has a harder time correlating your device across IP changes. Background network activity rises slightly, and the first key after a fresh login is still observable once. If the server rejects the shorter lifetime, that account falls back to the standard 24h key and the screen says which. | Off |
-| Tor *(all accounts)* | Opens the Tor screen, which is also reachable from Settings → Data and Storage → Proxy Settings and from the login screen, so an account can be logged in over Tor. Routes Telegram protocol traffic (MTProto) through an embedded Tor daemon, defeating the passive `auth_key_id` correlation that links your account to your real IP. Media downloads and other HTTP traffic stay direct. Tor stops when the app is idle and restarts on demand. Calls may suffer, and Telegram still sees the Tor exit. Needs the companion Tor plugin, which the app offers to install. While Tor is on it owns the connection: adding, picking or deleting a regular proxy is refused with a hint instead of quietly taking over, and the proxy you had before is restored when you turn Tor off. | Off |
+| Tor *(all accounts)* | Opens the Tor screen, which is also reachable from Settings → Data and Storage → Proxy Settings and from the login screen, so an account can be logged in over Tor. Routes Telegram protocol traffic (MTProto) through an embedded Tor daemon, defeating the passive `auth_key_id` correlation that links your account to your real IP. Media downloads and other HTTP traffic stay direct. Tor stops when the app is idle and restarts on demand. Calls may suffer, and Telegram still sees the Tor exit. Needs the companion Tor plugin, which the app offers to install. While Tor is on it owns the connection: adding, picking or deleting a regular proxy is refused with a hint instead of quietly taking over, and the proxy you had before is restored when you turn Tor off. Saved proxies are not pinged meanwhile, since that would show them your real IP, so they are listed as unavailable. | Off |
 | ↳ Anti-censorship *(all accounts)* | **Direct connection** where Tor is not blocked, **Snowflake** where it is (domain-fronted, no setup), or **Bridges** with obfs4 or WebTunnel lines from @GetBridgesBot or bridges.torproject.org. WebTunnel looks like ordinary HTTPS, so it often gets through where obfs4 is blocked. | Direct connection |
 | ↳ Stop Tor after idle *(all accounts)* | Never, 1 minute, 5 minutes, 15 minutes or 1 hour. | 5 minutes |
 | Disable global search | Search stops looking up public usernames, channels and messages across Telegram, and only covers your own chats and contacts. | Off |
@@ -142,7 +142,7 @@ bar*, which is set per account.
 |---|---|---|
 | Translation engine | **Telegram cloud** sends the text to Telegram (which forwards to Google). **Alternative HTTP** routes it through a public [Mozhi](https://codeberg.org/aryak/mozhi) privacy proxy. **Offline** hands each translation to a separate FOSS app over a bound service, so the message never leaves the device; formatting may be lost, since the engine returns plain text. **Default** defers to Telegram's own setting. | Default (Telegram cloud) |
 | Install Offline Translator from F-Droid | Opens the listing for `dev.davidv.translator`, the reference offline provider. Open it once afterwards to download your language pairs. | n/a |
-| Auto-fallback on failure | If the offline translator returns nothing (no model, language not detected, service unreachable), fall back to the Alternative HTTP path. The Telegram cloud is never used as a fallback once you picked the offline engine. | **On** |
+| Auto-fallback on failure | If the offline translator returns nothing (no model, language not detected, service unreachable, app not installed), fall back to the Alternative HTTP path. When off, nothing is sent. The Telegram cloud is never used as a fallback once you picked the offline engine. | **On** |
 | Engine (Alternative HTTP) | DuckDuckGo, Google (via Mozhi) or Yandex. | DuckDuckGo |
 | Instance (Alternative HTTP) | Rotate across the default Mozhi instances, pin one of them, or enter a custom `https://` URL. The instance operator can log what it translates. | Auto (rotate across defaults) |
 | Hide translation bar | Never shows the "Translate to X" bar at the top of chats. Translate in the chat menu still translates the whole chat, and the bar comes back while a chat is translated, so Show original stays reachable. Unlike the per-chat Hide, nothing is sent to Telegram. | Off |
@@ -219,7 +219,9 @@ Some of the fork is not a toggle. These behaviours are always active.
   tracking*.
 - **A fresh perfect-forward-secrecy handshake on every network change**, so
   moving between Wi-Fi and mobile data does not carry the old session key over.
-- **No DNS-over-HTTPS fallback to Google.**
+- **No DNS-over-HTTPS lookups.** When upstream cannot reach a server, it asks
+  Google and Mozilla/Cloudflare for new server addresses, outside your proxy.
+  The app asks neither. <span class="tag-pre">pre-release</span>
 - **No SIM reports.** Telegram can ask the app to report the phone's SIM
   state (carrier, home network, number of SIMs) each time it is opened or
   closed, as groundwork for India's SIM-binding rule. Mercurygram never sends
